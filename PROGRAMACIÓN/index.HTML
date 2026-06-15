@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechGadgets | Setup Upgrade</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .badge-neon { background-color: #00f2fe; color: #000; }
+        .btn-neon { background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; color: white; }
+        .btn-neon:hover { background: linear-gradient(45deg, #4facfe, #00f2fe); color: white; }
+        
+        /* Botón flotante del carrito */
+        .btn-carrito-flotante {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            padding: 15px 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 24px rgba(0, 242, 254, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-dark text-light">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark border-bottom border-secondary sticky-top bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-extrabold text-info" href="index.html">⚡ TechGadgets</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link active text-info" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CARRUSEL DE OFERTAS -->
+    <div id="carruselOfertas" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80') center/cover; height: 350px;">
+                <div class="container h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                    <span class="badge badge-neon mb-2 px-3 py-2 fw-bold text-uppercase">¡Drop Semanal!</span>
+                    <h1 class="display-4 fw-black text-white">Sube de nivel tu Setup</h1>
+                    <p class="lead text-light">Hasta 30% de descuento en periféricos seleccionados.</p>
+                </div>
+            </div>
+            <div class="carousel-item" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=1200&q=80') center/cover; height: 350px;">
+                <div class="container h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                    <span class="badge bg-danger mb-2 px-3 py-2 fw-bold text-uppercase">Exclusive</span>
+                    <h1 class="display-4 fw-black text-white">Stock Ultra Limitado</h1>
+                    <p class="lead text-light">Teclados custom y componentes exclusivos.</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carruselOfertas" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carruselOfertas" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- GRID DE PRODUCTOS -->
+    <div class="container my-5">
+        <h2 class="fw-bold mb-4">🔥 Lo más buscado</h2>
+        <div class="row g-4">
+            <!-- Producto 1 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bg-secondary text-light h-100 border-0 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Teclado">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Teclado Mecánico 60%</h5>
+                        <p class="card-text text-light-50">Switches red lubricados de fábrica. Suena excelente y reacciona al instante.</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <span class="fs-4 fw-extrabold text-info">$89.99</span>
+                            <!-- Le agregamos onclick para activar la función -->
+                            <button class="btn btn-neon btn-sm px-3" onclick="agregarAlCarrito('Teclado Mecánico 60%', 89.99)">Lo quiero</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Producto 2 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bg-secondary text-light h-100 border-0 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Mouse">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Mouse Pro Wireless</h5>
+                        <p class="card-text text-light-50">Ultra liviano. Sensor óptico de última generación para máxima precisión.</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <span class="fs-4 fw-extrabold text-info">$59.99</span>
+                            <button class="btn btn-neon btn-sm px-3" onclick="agregarAlCarrito('Mouse Pro Wireless', 59.99)">Lo quiero</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Producto 3 -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card bg-secondary text-light h-100 border-0 shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Audífonos">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title fw-bold">Auriculares Audio Pro</h5>
+                        <p class="card-text text-light-50">Cancelación de ruido activa para que te concentres al 100% en tu partida.</p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <span class="fs-4 fw-extrabold text-info">$120.00</span>
+                            <button class="btn btn-neon btn-sm px-3" onclick="agregarAlCarrito('Auriculares Audio Pro', 120.00)">Lo quiero</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE DEL CARRITO -->
+    <button class="btn btn-neon btn-carrito-flotante" data-bs-toggle="modal" data-bs-target="#modalCarrito">
+        🛒 Carrito (<span id="contador-carrito">0</span>)
+    </button>
+
+    <!-- VENTANA MODAL DEL CARRITO (OCULTA POR DEFECTO) -->
+    <div class="modal fade" id="modalCarrito" tabindex="-1" aria-labelledby="modalCarritoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-secondary text-light">
+                <div class="modal-header border-bottom border-dark">
+                    <h5 class="modal-title fw-bold text-info" id="modalCarritoLabel">Tu Carrito de Compras</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Lista de productos añadidos -->
+                    <ul id="lista-carrito" class="list-group list-group-flush mb-3">
+                        <li class="list-group-item bg-transparent text-light text-center py-3">El carrito está vacío 😢</li>
+                    </ul>
+                    <!-- Total -->
+                    <div class="d-flex justify-content-between fw-bold fs-5 pt-3 border-top border-dark">
+                        <span>Total:</span>
+                        <span class="text-info" id="total-carrito">$0.00</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-top border-dark">
+                    <button type="button" class="btn btn-outline-light btn-sm" onclick="vaciarCarrito()">Vaciar</button>
+                    <button type="button" class="btn btn-neon btn-sm px-4" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 border-top border-secondary bg-dark text-muted">
+        <p class="mb-0">&copy; 2026 TechGadgets. Hecho para gente con buen gusto.</p>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT DEL CARRITO -->
+    <script>
+        let carrito = [];
+
+        function agregarAlCarrito(nombre, precio) {
+            // Añadir el objeto al array del carrito
+            carrito.push({ nombre: nombre, precio: precio });
+            actualizarInterfaz();
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            actualizarInterfaz();
+        }
+
+        function actualizarInterfaz() {
+            // Actualizar el número del botón flotante
+            document.getElementById('contador-carrito').innerText = carrito.length;
+
+            const listaHTML = document.getElementById('lista-carrito');
+            const totalHTML = document.getElementById('total-carrito');
+
+            if (carrito.length === 0) {
+                listaHTML.innerHTML = '<li class="list-group-item bg-transparent text-light text-center py-3">El carrito está vacío 😢</li>';
+                totalHTML.innerText = '$0.00';
+                return;
+            }
+
+            // Renderizar la lista
+            listaHTML.innerHTML = '';
+            let total = 0;
+
+            carrito.forEach(producto => {
+                total += producto.precio;
+                listaHTML.innerHTML += `
+                    <li class="list-group-item bg-transparent text-light d-flex justify-content-between align-items-center border-bottom border-dark px-0">
+                        <span>${producto.nombre}</span>
+                        <span class="fw-bold text-info">$${producto.precio.toFixed(2)}</span>
+                    </li>
+                `;
+            });
+
+            // Mostrar el total sumado
+            totalHTML.innerText = `$${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
